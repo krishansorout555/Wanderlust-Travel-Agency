@@ -125,7 +125,8 @@ Internet access is required to load the external travel images.
 
 **Technologies:** HTML, CSS, JavaScript
 
-**Student Name:** Parveen Yadav
+**Student Name:** Krishan Sorout
+
 
 **University:** K.R. Mangalam University
 
