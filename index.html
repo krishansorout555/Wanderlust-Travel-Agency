@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust - Travel Agency</title>
+
+<style>
+/* GENERAL CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #263746;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+/* NAVIGATION BAR */
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+}
+
+.logo {
+    color: #2995c8;
+    font-size: 27px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #2995c8;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 520px;
+    background:
+    linear-gradient(rgba(0,70,130,0.5),rgba(0,70,130,0.5)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800")
+    center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffb347;
+    color: #222;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff9800;
+    transform: translateY(-2px);
+}
+
+/* COMMON SECTION */
+.section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.section-title {
+    color: #2995c8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+/* DESTINATIONS */
+.destination-container {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    color: #2995c8;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* TOUR PACKAGES */
+.packages {
+    background: #edf6fa;
+}
+
+.package-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.package-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.package-card:hover {
+    transform: translateY(-7px);
+}
+
+.package-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.package-content {
+    padding: 20px;
+}
+
+.package-content h3 {
+    color: #2995c8;
+    margin-bottom: 10px;
+}
+
+.package-content p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.package-content h4 {
+    color: #e78a20;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.book-btn {
+    background: #2995c8;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.book-btn:hover {
+    background: #16719e;
+}
+
+/* HOW IT WORKS */
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.step {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.step span {
+    color: #ffad42;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.step h3 {
+    margin: 15px 0;
+    color: #2995c8;
+}
+
+.step p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+    background:
+    linear-gradient(rgba(0,65,110,0.85),rgba(0,65,110,0.85)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1500")
+    center/cover;
+
+    text-align: center;
+    padding: 70px 20px;
+    color: white;
+}
+
+.testimonials h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    background: white;
+    color: #333;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.testimonial-card p {
+    line-height: 1.7;
+    color: #666;
+}
+
+.testimonial-card h3 {
+    margin-top: 18px;
+    color: #2995c8;
+}
+
+/* CONTACT */
+.contact form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea,
+.modal input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: #17364b;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    color: #ffb347;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 8px;
+    color: #ddd;
+}
+
+/* BOOKING POPUP */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: #2995c8;
+    margin-bottom: 20px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 900px) {
+    .destination-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .package-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .destination-container,
+    .package-container,
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header>
+<nav class="navbar">
+    <h2 class="logo">Wanderlust</h2>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+<div>
+    <h1>Explore the World with<br>Wanderlust</h1>
+    <p>
+        Your adventure starts here. Discover breathtaking destinations,
+        curated tours and unforgettable experiences.
+    </p>
+    <a href="#destinations" class="btn">Start Your Journey</a>
+</div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section" id="destinations">
+<h2 class="section-title">Popular Destinations</h2>
+<p class="subtitle">Discover beautiful places around the world.</p>
+
+<div class="destination-container">
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700" alt="Maldives">
+        <div class="card-content">
+            <h3>Maldives</h3>
+            <p>Crystal clear waters and white sandy beaches.</p>
+        </div>
+    </div>
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700" alt="Paris">
+        <div class="card-content">
+            <h3>Paris</h3>
+            <p>The city of lights and romance.</p>
+        </div>
+    </div>
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700" alt="Bali">
+        <div class="card-content">
+            <h3>Bali</h3>
+            <p>Experience temples, beaches and nature.</p>
+        </div>
+    </div>
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1496588152823-86ff7695e68f?w=700" alt="New York">
+        <div class="card-content">
+            <h3>New York</h3>
+            <p>Explore the city that never sleeps.</p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section packages" id="packages">
+<h2 class="section-title">Tour Packages</h2>
+<p class="subtitle">Choose your perfect holiday package.</p>
+
+<div class="package-container">
+
+    <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700" alt="Maldives">
+        <div class="package-content">
+            <h3>Maldives Escape</h3>
+            <p>5 Days / 4 Nights</p>
+            <p>Luxury resort, island hopping and beach activities.</p>
+            <h4>₹49,999</h4>
+            <button class="book-btn" data-package="Maldives Escape">Book Now</button>
+        </div>
+    </div>
+
+    <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700" alt="Paris">
+        <div class="package-content">
+            <h3>Paris Discovery</h3>
+            <p>4 Days / 3 Nights</p>
+            <p>Explore the Eiffel Tower, museums and beautiful streets.</p>
+            <h4>₹59,999</h4>
+            <button class="book-btn" data-package="Paris Discovery">Book Now</button>
+        </div>
+    </div>
+
+    <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700" alt="Bali">
+        <div class="package-content">
+            <h3>Bali Adventure</h3>
+            <p>6 Days / 5 Nights</p>
+            <p>Enjoy beaches, temples and beautiful landscapes.</p>
+            <h4>₹39,999</h4>
+            <button class="book-btn" data-package="Bali Adventure">Book Now</button>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+<h2 class="section-title">How It Works</h2>
+
+<div class="steps-container">
+    <div class="step">
+        <span>01</span>
+        <h3>Choose Destination</h3>
+        <p>Select your favourite travel destination.</p>
+    </div>
+
+    <div class="step">
+        <span>02</span>
+        <h3>Book Your Trip</h3>
+        <p>Choose a package and submit your booking request.</p>
+    </div>
+
+    <div class="step">
+        <span>03</span>
+        <h3>Enjoy Your Journey</h3>
+        <p>Get ready for an unforgettable experience.</p>
+    </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<h2>What Our Travellers Say</h2>
+
+<div class="testimonial-card">
+    <p>
+        "Wanderlust made my holiday amazing!
+        The destinations were beautiful and the experience
+        was unforgettable."
+    </p>
+    <h3>— Alex Sharma</h3>
+    <p>Happy Traveller</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p class="subtitle">Let's plan your next adventure together.</p>
+
+<form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+    <p id="contactStatus" aria-live="polite"></p>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<h2>Wanderlust</h2>
+<p>Explore the world. Create unforgettable memories.</p>
+<p>© 2026 Wanderlust Travel Agency. All Rights Reserved.</p>
+</footer>
+
+<!-- BOOKING POPUP -->
+<div class="modal" id="bookingModal">
+<div class="modal-content">
+
+    <button class="close-btn" id="closeModal">×</button>
+
+    <h2>Book Your Trip</h2>
+
+    <form id="bookingForm">
+        <input type="text" id="selectedPackage" readonly>
+        <input type="text" id="customerName" placeholder="Your Name" required>
+        <input type="email" id="customerEmail" placeholder="Your Email" required>
+        <input type="date" id="travelDate" required>
+        <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+
+</div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+// CLOSE MOBILE MENU
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// BOOKING POPUP
+const bookingButtons = document.querySelectorAll(".book-btn");
+const bookingModal = document.getElementById("bookingModal");
+const selectedPackage = document.getElementById("selectedPackage");
+const closeModal = document.getElementById("closeModal");
+
+bookingButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        selectedPackage.value = button.getAttribute("data-package");
+        bookingModal.classList.add("show");
+    });
+});
+
+// CLOSE POPUP
+closeModal.addEventListener("click", function() {
+    bookingModal.classList.remove("show");
+});
+
+// CLOSE BY CLICKING OUTSIDE
+bookingModal.addEventListener("click", function(event) {
+    if (event.target === bookingModal) {
+        bookingModal.classList.remove("show");
+    }
+});
+
+// BOOKING FORM
+const bookingForm = document.getElementById("bookingForm");
+
+bookingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value;
+    const packageName = selectedPackage.value;
+
+    alert(
+        "Thank you " + name +
+        "! Your booking request for " +
+        packageName + " has been received."
+    );
+
+    bookingForm.reset();
+    bookingModal.classList.remove("show");
+});
+
+// CONTACT FORM
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    document.getElementById("contactStatus").textContent =
+        "Thank you " + name + "! Your message has been received.";
+
+    contactForm.reset();
+});
+
+// PREVENT PAST TRAVEL DATES
+document.getElementById("travelDate").min =
+    new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
